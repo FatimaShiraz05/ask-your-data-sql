@@ -1,0 +1,1974 @@
+{
+ "summary": {
+  "model": "qwen2.5-coder:1.5b",
+  "tries": 5,
+  "agree": 3,
+  "questions": 45,
+  "first_try_right": 36,
+  "answered": 39,
+  "answered_right": 39,
+  "not_sure": 6,
+  "seconds_per_question": 23.2
+ },
+ "questions": [
+  {
+   "question": "What was the total revenue in 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE year = '2026'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(revenue) FROM sales WHERE year = '2026'",
+   "columns": [
+    "SUM(revenue)"
+   ],
+   "rows": [
+    [
+     65856.4
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(revenue) FROM sales WHERE year='2026'",
+   "seconds": 14.2,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many orders were completed in March 2026?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE month = '2026-03' AND status = 'completed'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE month = '2026-03' AND status = 'completed'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM sales WHERE month = '2026-03' AND status = 'completed'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE month = '2026-03' AND status = 'completed'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE month = '2026-03' AND status = 'completed'",
+   "columns": [
+    "COUNT(DISTINCT order_id)"
+   ],
+   "rows": [
+    [
+     53
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE month='2026-03'",
+   "seconds": 25.1,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which product sold the most units in 2025?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT product FROM sales WHERE year = '2025' GROUP BY product ORDER BY SUM(quantity) DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE year = '2025' GROUP BY product ORDER BY SUM(quantity) DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product, SUM(quantity) AS units_sold FROM sales WHERE year = '2025' GROUP BY product ORDER BY units_sold DESC LIMIT 1",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT product FROM sales WHERE year = '2025' GROUP BY product ORDER BY SUM(quantity) DESC LIMIT 1",
+   "columns": [
+    "product"
+   ],
+   "rows": [
+    [
+     "Storage box 20L"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT product FROM sales WHERE year='2025' GROUP BY product ORDER BY SUM(quantity) DESC LIMIT 1",
+   "seconds": 17.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Show the revenue for each category in 2026.",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT category, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category, SUM(revenue) FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category, SUM(revenue) AS total_revenue FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT category, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY category",
+   "columns": [
+    "category",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "Appliances",
+     27873.6
+    ],
+    [
+     "Cookware",
+     16840.0
+    ],
+    [
+     "Storage",
+     11475.5
+    ],
+    [
+     "Tableware",
+     9667.3
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT category, SUM(revenue) FROM sales WHERE year='2026' GROUP BY category",
+   "seconds": 15.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which products need to be reordered?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT product FROM products WHERE stock <= reorder_level",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM products WHERE stock <= reorder_level",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM products WHERE stock <= reorder_level",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT product FROM products WHERE stock <= reorder_level",
+   "columns": [
+    "product"
+   ],
+   "rows": [
+    [
+     "Blender"
+    ],
+    [
+     "Air fryer"
+    ],
+    [
+     "Stock pot"
+    ],
+    [
+     "Glass set (6)"
+    ],
+    [
+     "Spice rack"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT product FROM products WHERE stock <= reorder_level",
+   "seconds": 10.8,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many customers live in Penang?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE city = 'Penang'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE city = 'Penang'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(customer_id) FROM customers WHERE city = 'Penang'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE city = 'Penang'",
+   "columns": [
+    "COUNT(DISTINCT customer_id)"
+   ],
+   "rows": [
+    [
+     6
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(*) FROM customers WHERE city='Penang'",
+   "seconds": 13.2,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What was the profit from Shopee in 2025?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(profit) FROM sales WHERE channel = 'Shopee' AND year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(profit) FROM sales WHERE channel = 'Shopee' AND year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(profit) FROM sales WHERE channel = 'Shopee' AND year = '2025'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(profit) FROM sales WHERE channel = 'Shopee' AND year = '2025'",
+   "columns": [
+    "SUM(profit)"
+   ],
+   "rows": [
+    [
+     9091.5
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(profit) FROM sales WHERE channel='Shopee' AND year='2025'",
+   "seconds": 16.5,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Who are the top 5 customers by revenue?",
+   "status": "not sure",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT customer, SUM(revenue) AS total_revenue FROM sales GROUP BY customer ORDER BY total_revenue DESC LIMIT 5",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT name FROM customers ORDER BY SUM(revenue) DESC LIMIT 5",
+     "rejected": "no such column: revenue"
+    },
+    {
+     "sql": "SELECT name FROM customers ORDER BY revenue DESC LIMIT 5",
+     "rejected": "no such column: revenue"
+    },
+    {
+     "sql": "SELECT name, SUM(revenue) AS total_revenue FROM sales GROUP BY customer ORDER BY total_revenue DESC LIMIT 5",
+     "rejected": "no such column: name"
+    },
+    {
+     "sql": "SELECT name, SUM(revenue) AS total_revenue FROM sales GROUP BY customer ORDER BY total_revenue DESC LIMIT 5",
+     "rejected": "no such column: name"
+    },
+    {
+     "sql": "SELECT name FROM customers ORDER BY SUM(revenue) DESC LIMIT 5",
+     "rejected": "no such column: revenue"
+    },
+    {
+     "sql": "SELECT name FROM customers ORDER BY revenue DESC LIMIT 5",
+     "rejected": "no such column: revenue"
+    },
+    {
+     "sql": "SELECT customer FROM sales GROUP BY customer ORDER BY SUM(revenue) DESC LIMIT 5",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT customer, SUM(revenue) AS total_revenue FROM sales GROUP BY customer ORDER BY total_revenue DESC LIMIT 5",
+   "columns": [
+    "customer",
+    "total_revenue"
+   ],
+   "rows": [
+    [
+     "Aina Sample",
+     9071.5
+    ],
+    [
+     "Hafiz Trial",
+     8755.2
+    ],
+    [
+     "Mei Ling Sample",
+     6896.7
+    ],
+    [
+     "Aina Demo",
+     6661.2
+    ],
+    [
+     "Farid Test",
+     6392.4
+    ]
+   ],
+   "cut": false,
+   "votes": 2,
+   "gold_sql": "SELECT customer FROM sales GROUP BY customer_id ORDER BY SUM(revenue) DESC LIMIT 5",
+   "seconds": 38.9,
+   "first_try_right": true,
+   "right": false
+  },
+  {
+   "question": "How many orders were cancelled in 2026?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE year = '2026' AND status = 'cancelled'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE year = '2026' AND status = 'cancelled'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE year = '2026' AND status = 'cancelled'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(order_id) FROM orders WHERE year = '2026' AND status = 'cancelled'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE year = '2026' AND status = 'cancelled'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE year = '2026' AND status = 'cancelled'",
+   "columns": [
+    "COUNT(DISTINCT order_id)"
+   ],
+   "rows": [
+    [
+     41
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(*) FROM orders WHERE status='cancelled' AND order_date LIKE '2026%'",
+   "seconds": 29.8,
+   "first_try_right": false,
+   "right": true
+  },
+  {
+   "question": "What was the average revenue per order in 2026?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT AVG(revenue) FROM sales WHERE year = '2026'",
+     "rejected": "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."
+    },
+    {
+     "sql": "SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) * 100.0 / COUNT(DISTINCT order_id) AS avg_revenue FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) AS avg_revenue FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT AVG(revenue) FROM sales WHERE year = '2026'",
+     "rejected": "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."
+    },
+    {
+     "sql": "SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2026'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2026'",
+   "columns": [
+    "SUM(revenue) * 1.0 / COUNT(DISTINCT order_id)"
+   ],
+   "rows": [
+    [
+     127.62868217054262
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(revenue)/COUNT(DISTINCT order_id) FROM sales WHERE year='2026'",
+   "seconds": 36.0,
+   "first_try_right": false,
+   "right": true
+  },
+  {
+   "question": "Show the revenue for each month of 2026.",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT month, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY month",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT MONTH(order_date) AS month, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY month",
+     "rejected": "no such function: MONTH"
+    },
+    {
+     "sql": "SELECT strftime('%Y-%m', order_date) AS month, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY month",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT MONTH, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY MONTH",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT month, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY month",
+   "columns": [
+    "month",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "2026-01",
+     3073.0
+    ],
+    [
+     "2026-02",
+     3637.0
+    ],
+    [
+     "2026-03",
+     8222.0
+    ],
+    [
+     "2026-04",
+     5502.0
+    ],
+    [
+     "2026-05",
+     5209.0
+    ],
+    [
+     "2026-06",
+     7473.0
+    ],
+    [
+     "2026-07",
+     7204.0
+    ],
+    [
+     "2026-08",
+     5869.0
+    ],
+    [
+     "2026-09",
+     5431.0
+    ],
+    [
+     "2026-10",
+     5006.0
+    ],
+    [
+     "2026-11",
+     9230.4
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT month, SUM(revenue) FROM sales WHERE year='2026' GROUP BY month",
+   "seconds": 23.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What salary do we pay the shop manager?",
+   "status": "no data",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT 'no data'",
+   "columns": [
+    "'no data'"
+   ],
+   "rows": [
+    [
+     "no data"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT 'no data'",
+   "seconds": 8.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many units of the Air fryer were sold on the website?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(quantity) FROM sales WHERE channel = 'Website' AND product = 'Air fryer'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(quantity) FROM sales WHERE channel = 'Website' AND product = 'Air fryer'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(quantity) FROM sales WHERE channel = 'Website' AND product = 'Air fryer'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(quantity) FROM sales WHERE channel = 'Website' AND product = 'Air fryer'",
+   "columns": [
+    "SUM(quantity)"
+   ],
+   "rows": [
+    [
+     17
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(quantity) FROM sales WHERE product='Air fryer' AND channel='Website'",
+   "seconds": 14.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What is the value of all stock at cost price?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT SUM(stock * cost) AS total_stock_value FROM products",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(stock * cost) FROM products",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(price * stock) AS total_stock_value FROM products",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(stock * cost) FROM products",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(stock * cost) AS total_stock_value FROM products",
+   "columns": [
+    "total_stock_value"
+   ],
+   "rows": [
+    [
+     10749.0
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(stock*cost) FROM products",
+   "seconds": 14.5,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which city had the lowest revenue in 2026?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT city, SUM(revenue) AS total_revenue FROM sales WHERE year = '2026' GROUP BY city ORDER BY total_revenue ASC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT city, MIN(revenue) FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT city FROM sales WHERE year = '2026' GROUP BY city ORDER BY SUM(revenue) ASC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT city, SUM(revenue) AS total_revenue FROM sales WHERE year = '2026' GROUP BY city ORDER BY total_revenue ASC LIMIT 1",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT city, SUM(revenue) AS total_revenue FROM sales WHERE year = '2026' GROUP BY city ORDER BY total_revenue ASC LIMIT 1",
+   "columns": [
+    "city",
+    "total_revenue"
+   ],
+   "rows": [
+    [
+     "Ipoh",
+     3016.7
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT city FROM sales WHERE year='2026' GROUP BY city ORDER BY SUM(revenue) LIMIT 1",
+   "seconds": 24.0,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What was the total profit in 2025?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(profit) FROM sales WHERE year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(profit) FROM sales WHERE year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(profit) FROM sales WHERE year = '2025'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(profit) FROM sales WHERE year = '2025'",
+   "columns": [
+    "SUM(profit)"
+   ],
+   "rows": [
+    [
+     28890.4
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(profit) FROM sales WHERE year='2025'",
+   "seconds": 13.0,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many units did we sell in November 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(quantity) FROM sales WHERE month = '2026-11'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(quantity) FROM sales WHERE month = '2026-11'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(quantity) FROM sales WHERE month = '2026-11'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(quantity) FROM sales WHERE month = '2026-11'",
+   "columns": [
+    "SUM(quantity)"
+   ],
+   "rows": [
+    [
+     156
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(quantity) FROM sales WHERE month='2026-11'",
+   "seconds": 13.7,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which category made the most profit in 2026?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT category, SUM(profit) AS total_profit FROM sales WHERE year = '2026' GROUP BY category ORDER BY total_profit DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category, SUM(profit) * 100.0 / SUM(revenue) AS profit_margin FROM sales WHERE year = '2026' GROUP BY category ORDER BY profit_margin DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category FROM sales WHERE year = '2026' GROUP BY category ORDER BY SUM(profit) DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category, SUM(profit) AS total_profit FROM sales WHERE year = '2026' GROUP BY category ORDER BY total_profit DESC LIMIT 1",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT category, SUM(profit) AS total_profit FROM sales WHERE year = '2026' GROUP BY category ORDER BY total_profit DESC LIMIT 1",
+   "columns": [
+    "category",
+    "total_profit"
+   ],
+   "rows": [
+    [
+     "Appliances",
+     9465.6
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT category FROM sales WHERE year='2026' GROUP BY category ORDER BY SUM(profit) DESC LIMIT 1",
+   "seconds": 25.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Show the number of orders for each channel in 2026.",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT channel, COUNT(DISTINCT order_id) AS orders FROM sales WHERE year = '2026' GROUP BY channel",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT channel, COUNT(DISTINCT order_id) AS orders FROM sales WHERE year = '2026' GROUP BY channel",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT channel, COUNT(DISTINCT order_id) FROM sales WHERE year = '2026' GROUP BY channel",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT channel, COUNT(DISTINCT order_id) AS orders FROM sales WHERE year = '2026' GROUP BY channel",
+   "columns": [
+    "channel",
+    "orders"
+   ],
+   "rows": [
+    [
+     "Shop",
+     196
+    ],
+    [
+     "Shopee",
+     188
+    ],
+    [
+     "Website",
+     132
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT channel, COUNT(DISTINCT order_id) FROM sales WHERE year='2026' GROUP BY channel",
+   "seconds": 17.1,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What are the 3 best-selling products by revenue?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT product, SUM(revenue) AS revenue FROM sales GROUP BY product ORDER BY revenue DESC LIMIT 3",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product, SUM(revenue) AS total_revenue FROM sales GROUP BY product ORDER BY total_revenue DESC LIMIT 3",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM sales GROUP BY product ORDER BY SUM(revenue) DESC LIMIT 3",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT product, SUM(revenue) AS revenue FROM sales GROUP BY product ORDER BY revenue DESC LIMIT 3",
+   "columns": [
+    "product",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "Air fryer",
+     27091.4
+    ],
+    [
+     "Blender",
+     17374.5
+    ],
+    [
+     "Wok 32cm",
+     12213.0
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT product FROM sales GROUP BY product ORDER BY SUM(revenue) DESC LIMIT 3",
+   "seconds": 14.8,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many different customers bought something in 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM sales WHERE year = '2026'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(DISTINCT customer_id) FROM sales WHERE year = '2026'",
+   "columns": [
+    "COUNT(DISTINCT customer_id)"
+   ],
+   "rows": [
+    [
+     60
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(DISTINCT customer_id) FROM sales WHERE year='2026'",
+   "seconds": 14.3,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What was the revenue in Johor Bahru in 2025?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE city = 'Johor Bahru' AND year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE city = 'Johor Bahru' AND year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE city = 'Johor Bahru' AND year = '2025'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(revenue) FROM sales WHERE city = 'Johor Bahru' AND year = '2025'",
+   "columns": [
+    "SUM(revenue)"
+   ],
+   "rows": [
+    [
+     7956.4
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(revenue) FROM sales WHERE city='Johor Bahru' AND year='2025'",
+   "seconds": 16.7,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which month had the highest revenue?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT month, SUM(revenue) AS total_revenue FROM sales GROUP BY month ORDER BY total_revenue DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT month, SUM(revenue) AS revenue FROM sales GROUP BY month ORDER BY revenue DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT month FROM sales GROUP BY month ORDER BY SUM(revenue) DESC LIMIT 1",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT month, SUM(revenue) AS total_revenue FROM sales GROUP BY month ORDER BY total_revenue DESC LIMIT 1",
+   "columns": [
+    "month",
+    "total_revenue"
+   ],
+   "rows": [
+    [
+     "2025-12",
+     9478.0
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT month FROM sales GROUP BY month ORDER BY SUM(revenue) DESC LIMIT 1",
+   "seconds": 15.3,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many products are in the Cookware category?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) FROM products WHERE category = 'Cookware'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM products WHERE category = 'Cookware'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM products WHERE category = 'Cookware'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(*) FROM products WHERE category = 'Cookware'",
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     4
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(*) FROM products WHERE category='Cookware'",
+   "seconds": 11.8,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What is the most expensive product?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT product FROM products ORDER BY price DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM products ORDER BY price DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product, price FROM products ORDER BY price DESC LIMIT 1",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT product FROM products ORDER BY price DESC LIMIT 1",
+   "columns": [
+    "product"
+   ],
+   "rows": [
+    [
+     "Air fryer"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT product FROM products ORDER BY price DESC LIMIT 1",
+   "seconds": 11.3,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many orders were returned?",
+   "status": "not sure",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(order_id) FROM orders WHERE status = 'returned'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE status = 'returned'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    }
+   ],
+   "sql": "SELECT COUNT(order_id) FROM orders WHERE status = 'returned'",
+   "columns": [
+    "COUNT(order_id)"
+   ],
+   "rows": [
+    [
+     37
+    ]
+   ],
+   "cut": false,
+   "votes": 1,
+   "gold_sql": "SELECT COUNT(*) FROM orders WHERE status='returned'",
+   "seconds": 37.9,
+   "first_try_right": false,
+   "right": false
+  },
+  {
+   "question": "What was the profit for each city in 2026?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT city, SUM(profit) AS profit FROM sales WHERE year = '2026' GROUP BY city",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT T1.city, SUM(T2.profit) AS profit FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id JOIN sales AS T3 ON T2.order_id = T3.order_id WHERE T3.year = '2026' GROUP BY T1.city",
+     "rejected": "no such column: T2.profit"
+    },
+    {
+     "sql": "SELECT T1.city, SUM(T3.profit) AS profit FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id JOIN sales AS T3 ON T2.order_id = T3.order_id WHERE T3.year = '2026' GROUP BY T1.city",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT T2.city, SUM(T1.profit) * 100.0 / SUM(T1.revenue) AS profit_margin FROM sales AS T1 JOIN customers AS T2 ON T1.customer_id = T2.customer_id WHERE T1.year = '2026' GROUP BY T2.city",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT city, SUM(profit) AS profit FROM sales WHERE year = '2026' GROUP BY city",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT city, SUM(profit) AS profit FROM sales WHERE year = '2026' GROUP BY city",
+   "columns": [
+    "city",
+    "profit"
+   ],
+   "rows": [
+    [
+     "Ipoh",
+     1262.7
+    ],
+    [
+     "Johor Bahru",
+     3066.4
+    ],
+    [
+     "Kuala Lumpur",
+     6049.7
+    ],
+    [
+     "Penang",
+     3602.1
+    ],
+    [
+     "Petaling Jaya",
+     8249.1
+    ],
+    [
+     "Shah Alam",
+     5001.4
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT city, SUM(profit) FROM sales WHERE year='2026' GROUP BY city",
+   "seconds": 43.7,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many customers joined in 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE joined_on LIKE '2026%'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE joined_on LIKE '2026%'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(customer_id) FROM customers WHERE joined_on LIKE '2026%'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(*) FROM customers WHERE joined_on LIKE '2026%'",
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     27
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(*) FROM customers WHERE joined_on LIKE '2026%'",
+   "seconds": 13.1,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What was the revenue from Storage products on Shopee?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE category = 'Storage' AND channel = 'Shopee'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE product IN (SELECT product FROM products WHERE category = 'Storage') AND channel = 'Shopee'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE category = 'Storage' AND channel = 'Shopee'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(revenue) FROM sales WHERE category = 'Storage' AND channel = 'Shopee'",
+   "columns": [
+    "SUM(revenue)"
+   ],
+   "rows": [
+    [
+     8075.0
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(revenue) FROM sales WHERE category='Storage' AND channel='Shopee'",
+   "seconds": 16.0,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many coffee mugs do we have in stock?",
+   "status": "not sure",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT SUM(stock) FROM products WHERE category = 'Coffee Mugs'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT SUM(stock) FROM products WHERE category = 'Coffee Mugs'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM products WHERE product = 'Coffee Mug'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(product_id) FROM products WHERE product = 'Coffee Mug'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(stock) FROM products WHERE product = 'Coffee Mug'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(quantity) FROM products WHERE category = 'Coffee Mugs'",
+     "rejected": "no such column: quantity"
+    },
+    {
+     "sql": "SELECT SUM(quantity) FROM products WHERE category = 'Coffee Mugs'",
+     "rejected": "no such column: quantity"
+    }
+   ],
+   "sql": "SELECT COUNT(*) FROM products WHERE product = 'Coffee Mug'",
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     1
+    ]
+   ],
+   "cut": false,
+   "votes": 2,
+   "gold_sql": "SELECT stock FROM products WHERE product='Coffee mug'",
+   "seconds": 30.7,
+   "first_try_right": false,
+   "right": false
+  },
+  {
+   "question": "Which products sold fewer than 80 units in total?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT product FROM sales GROUP BY product HAVING SUM(quantity) < 80",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM sales GROUP BY product HAVING SUM(quantity) < 80",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT product FROM sales GROUP BY product HAVING SUM(quantity) < 80",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT product FROM sales GROUP BY product HAVING SUM(quantity) < 80",
+   "columns": [
+    "product"
+   ],
+   "rows": [
+    [
+     "Coffee mug"
+    ],
+    [
+     "Dinner plates (6)"
+    ],
+    [
+     "Rice cooker 1.8L"
+    ],
+    [
+     "Stock pot"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT product FROM sales GROUP BY product HAVING SUM(quantity) < 80",
+   "seconds": 13.4,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What was the average number of units per order in 2025?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT AVG(quantity) FROM sales WHERE year = '2025'",
+     "rejected": "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."
+    },
+    {
+     "sql": "SELECT SUM(quantity) * 1.0 / COUNT(DISTINCT order_id) AS average_units_per_order FROM sales WHERE year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT AVG(quantity) FROM sales WHERE year = '2025'",
+     "rejected": "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."
+    },
+    {
+     "sql": "SELECT SUM(quantity) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2025'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT AVG(quantity) FROM sales WHERE year = '2025'",
+     "rejected": "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."
+    },
+    {
+     "sql": "SELECT SUM(quantity) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2025'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(quantity) * 1.0 / COUNT(DISTINCT order_id) AS average_units_per_order FROM sales WHERE year = '2025'",
+   "columns": [
+    "average_units_per_order"
+   ],
+   "rows": [
+    [
+     1.9943714821763603
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT 1.0*SUM(quantity)/COUNT(DISTINCT order_id) FROM sales WHERE year='2025'",
+   "seconds": 33.6,
+   "first_try_right": false,
+   "right": true
+  },
+  {
+   "question": "How many orders did we get from Ipoh in 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE city = 'Ipoh' AND year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE city = 'Ipoh' AND year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE city = 'Ipoh' AND year = '2026'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE city = 'Ipoh' AND year = '2026'",
+   "columns": [
+    "COUNT(DISTINCT order_id)"
+   ],
+   "rows": [
+    [
+     31
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT COUNT(DISTINCT order_id) FROM sales WHERE city='Ipoh' AND year='2026'",
+   "seconds": 16.8,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What was the revenue between 1 June 2026 and 31 August 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2026-06-01' AND '2026-08-31'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2026-06-01' AND '2026-08-31'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2026-06-01' AND '2026-08-31'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2026-06-01' AND '2026-08-31'",
+   "columns": [
+    "SUM(revenue)"
+   ],
+   "rows": [
+    [
+     20546.0
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2026-06-01' AND '2026-08-31'",
+   "seconds": 22.2,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which customer placed the most orders?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT customer, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY customer ORDER BY orders DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT customer FROM orders GROUP BY customer ORDER BY COUNT(order_id) DESC LIMIT 1",
+     "rejected": "no such column: customer"
+    },
+    {
+     "sql": "SELECT customer FROM orders GROUP BY customer ORDER BY COUNT(order_id) DESC LIMIT 1",
+     "rejected": "no such column: customer"
+    },
+    {
+     "sql": "SELECT customer, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY customer ORDER BY orders DESC LIMIT 1",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT customer FROM sales GROUP BY customer ORDER BY COUNT(DISTINCT order_id) DESC LIMIT 1",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT customer, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY customer ORDER BY orders DESC LIMIT 1",
+   "columns": [
+    "customer",
+    "orders"
+   ],
+   "rows": [
+    [
+     "Aina Sample",
+     68
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT customer FROM sales GROUP BY customer_id ORDER BY COUNT(DISTINCT order_id) DESC LIMIT 1",
+   "seconds": 25.1,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What percentage of the 2026 revenue came from Shopee?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT SUM(CASE WHEN channel = 'Shopee' THEN revenue ELSE 0 END) * 100.0 / SUM(revenue) FROM sales WHERE year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT (SUM(profit) * 100.0 / SUM(revenue)) * 100 AS revenue_percentage FROM sales WHERE channel = 'Shopee' AND year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT (SELECT SUM(revenue) FROM sales WHERE channel = 'Shopee' WHERE year = '2026') * 100.0 / (SELECT SUM(revenue) FROM sales WHERE year = '2026')",
+     "rejected": "near \"WHERE\": syntax error"
+    },
+    {
+     "sql": "SELECT CAST(SUM(CASE WHEN channel = 'Shopee' THEN revenue ELSE 0 END) AS REAL) * 100.0 / SUM(revenue) FROM sales WHERE YEAR = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT CAST(SUM(CASE WHEN channel = 'Shopee' THEN revenue ELSE 0 END) AS REAL) * 100.0 / SUM(revenue) FROM sales WHERE year = '2026'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(CASE WHEN channel = 'Shopee' THEN revenue ELSE 0 END) * 100.0 / SUM(revenue) FROM sales WHERE year = '2026'",
+   "columns": [
+    "SUM(CASE WHEN channel = 'Shopee' THEN revenue ELSE 0 END) * 100.0 / SUM(revenue)"
+   ],
+   "rows": [
+    [
+     38.25520374633293
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT 100.0*SUM(CASE WHEN channel='Shopee' THEN revenue END)/SUM(revenue) FROM sales WHERE year='2026'",
+   "seconds": 38.7,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "Which products were not sold on the website in October 2026?",
+   "status": "not sure",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10'",
+     "rejected": "The question asks what did NOT happen. Use NOT IN."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10' AND product NOT IN (SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10')",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT product FROM products WHERE product_id NOT IN (SELECT product_id FROM sales WHERE channel = 'Website' AND month = '2026-10')",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT product FROM products WHERE product_id NOT IN (SELECT product_id FROM sales WHERE channel = 'Website' AND month = '2026-10')",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10'",
+     "rejected": "The question asks what did NOT happen. Use NOT IN."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10' AND order_id NOT IN (SELECT order_id FROM sales WHERE channel = 'Website' AND month = '2026-10')",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10'",
+     "rejected": "The question asks what did NOT happen. Use NOT IN."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10' AND order_id NOT IN (SELECT order_id FROM sales WHERE channel = 'Website' AND month = '2026-10')",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10' AND status = 'completed'",
+     "rejected": "The question asks what did NOT happen. Use NOT IN."
+    },
+    {
+     "sql": "SELECT product FROM sales WHERE channel = 'Website' AND month = '2026-10' AND status = 'completed'",
+     "rejected": "The question asks what did NOT happen. Use NOT IN."
+    }
+   ],
+   "sql": "",
+   "columns": [],
+   "rows": [],
+   "cut": false,
+   "votes": 0,
+   "gold_sql": "SELECT product FROM products WHERE product NOT IN (SELECT product FROM sales WHERE channel='Website' AND month='2026-10')",
+   "seconds": 69.8,
+   "first_try_right": false,
+   "right": false
+  },
+  {
+   "question": "How much more revenue did we make in October 2026 than in October 2025?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT SUM(revenue) - (SELECT SUM(revenue) FROM sales WHERE month = '2025-10') AS revenue_difference FROM sales WHERE month = '2026-10'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) - (SELECT SUM(revenue) FROM sales WHERE month = '2025-10' AND year = '2025') AS revenue_difference FROM sales WHERE month = '2026-10' AND year = '2026'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) - SUM(revenue) FROM sales WHERE month = '2026-10'",
+     "rejected": "The question is about 2025, but the query does not filter on 2025."
+    },
+    {
+     "sql": "SELECT SUM(revenue) - SUM(revenue) FROM sales WHERE month = '2025-10'",
+     "rejected": "The question is about 2026, but the query does not filter on 2026."
+    },
+    {
+     "sql": "SELECT SUM(revenue) - (SELECT SUM(revenue) FROM sales WHERE month = '2025-10' AND year = '2025') AS revenue_increase FROM sales WHERE month = '2026-10' AND year = '2026'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT SUM(revenue) - (SELECT SUM(revenue) FROM sales WHERE month = '2025-10') AS revenue_difference FROM sales WHERE month = '2026-10'",
+   "columns": [
+    "revenue_difference"
+   ],
+   "rows": [
+    [
+     -492.0
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT SUM(CASE WHEN month='2026-10' THEN revenue ELSE 0 END)-SUM(CASE WHEN month='2025-10' THEN revenue ELSE 0 END) FROM sales",
+   "seconds": 38.1,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What is the price difference between the Air fryer and the Blender?",
+   "status": "not sure",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT price - cost FROM products WHERE product = 'Air fryer' INTERSECT SELECT price - cost FROM products WHERE product = 'Blender'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT price - cost FROM products WHERE product = 'Air fryer' INTERSECT SELECT price - cost FROM products WHERE product = 'Blender'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT price - cost FROM products WHERE product = 'Air fryer'",
+     "rejected": "The question is about Blender, but the query does not use 'Blender'."
+    },
+    {
+     "sql": "SELECT price - cost FROM products WHERE product = 'Blender'",
+     "rejected": "The question is about Air fryer, but the query does not use 'Air fryer'."
+    },
+    {
+     "sql": "SELECT price - cost FROM products WHERE product IN ('Air fryer', 'Blender')",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT 'no data'",
+   "columns": [
+    "'no data'"
+   ],
+   "rows": [
+    [
+     "no data"
+    ]
+   ],
+   "cut": false,
+   "votes": 2,
+   "gold_sql": "SELECT (SELECT price FROM products WHERE product='Air fryer')-(SELECT price FROM products WHERE product='Blender')",
+   "seconds": 30.4,
+   "first_try_right": false,
+   "right": false
+  },
+  {
+   "question": "Which customers spent more than RM 4000 in total?",
+   "status": "answer",
+   "tries": 4,
+   "queries": [
+    {
+     "sql": "SELECT customer FROM sales WHERE revenue > 4000 GROUP BY customer ORDER BY SUM(revenue) DESC LIMIT 1",
+     "rejected": "WHERE compares single rows. To compare totals, use GROUP BY and HAVING SUM(...)."
+    },
+    {
+     "sql": "SELECT customer FROM sales GROUP BY customer HAVING SUM(revenue) > 4000",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM sales GROUP BY customer_id HAVING SUM(revenue) > 4000)",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT name, SUM(revenue) AS total_spent FROM sales GROUP BY customer_id HAVING total_spent > 4000",
+     "rejected": "no such column: name"
+    },
+    {
+     "sql": "SELECT name, SUM(revenue) AS total_spent FROM sales GROUP BY customer_id HAVING SUM(revenue) > 4000",
+     "rejected": "no such column: name"
+    },
+    {
+     "sql": "SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM sales WHERE revenue > 4000)",
+     "rejected": "WHERE compares single rows. To compare totals, use GROUP BY and HAVING SUM(...)."
+    },
+    {
+     "sql": "SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM sales GROUP BY customer_id HAVING SUM(revenue) > 4000)",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT customer FROM sales GROUP BY customer HAVING SUM(revenue) > 4000",
+   "columns": [
+    "customer"
+   ],
+   "rows": [
+    [
+     "Aina Demo"
+    ],
+    [
+     "Aina Sample"
+    ],
+    [
+     "Farid Demo"
+    ],
+    [
+     "Farid Test"
+    ],
+    [
+     "Hafiz Trial"
+    ],
+    [
+     "Kumar Demo"
+    ],
+    [
+     "Kumar Example"
+    ],
+    [
+     "Mei Ling Sample"
+    ],
+    [
+     "Nurul Demo"
+    ],
+    [
+     "Nurul Sample"
+    ],
+    [
+     "Priya Demo"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT customer FROM sales GROUP BY customer_id HAVING SUM(revenue) > 4000",
+   "seconds": 42.1,
+   "first_try_right": false,
+   "right": true
+  },
+  {
+   "question": "What was the profit margin in percent for each category in 2026?",
+   "status": "answer",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT category, SUM(profit) * 100.0 / SUM(revenue) AS profit_margin FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category, AVG(profit) * 100.0 / AVG(revenue) AS profit_margin FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."
+    },
+    {
+     "sql": "SELECT category, (SUM(profit) * 100.0 / SUM(revenue)) AS profit_margin FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT category, SUM(profit) * 100.0 / SUM(revenue) FROM sales WHERE year = '2026' GROUP BY category",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT category, SUM(profit) * 100.0 / SUM(revenue) AS profit_margin FROM sales WHERE year = '2026' GROUP BY category",
+   "columns": [
+    "category",
+    "profit_margin"
+   ],
+   "rows": [
+    [
+     "Appliances",
+     33.95901498191838
+    ],
+    [
+     "Cookware",
+     44.720902612826606
+    ],
+    [
+     "Storage",
+     46.91298854080432
+    ],
+    [
+     "Tableware",
+     50.18257424513567
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT category, 100.0*SUM(profit)/SUM(revenue) FROM sales WHERE year='2026' GROUP BY category",
+   "seconds": 29.8,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How much did we spend on advertising in 2026?",
+   "status": "no data",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE year = '2026' AND channel = 'Advertising'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT SUM(revenue) FROM sales WHERE channel = 'Advertising' AND year = '2026'",
+     "rejected": "The result is empty or zero. Check the table, the filters and the spelling of names."
+    },
+    {
+     "sql": "SELECT SUM(cost) FROM products WHERE category = 'Advertising'",
+     "rejected": "The question is about 2026, but the query does not filter on 2026."
+    },
+    {
+     "sql": "SELECT SUM(cost) FROM products WHERE category = 'Advertising' AND YEAR = '2026'",
+     "rejected": "no such column: YEAR"
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT 'no data'",
+   "columns": [
+    "'no data'"
+   ],
+   "rows": [
+    [
+     "no data"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT 'no data'",
+   "seconds": 29.9,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "What is the phone number of Aina Demo?",
+   "status": "no data",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT 'no data'",
+   "columns": [
+    "'no data'"
+   ],
+   "rows": [
+    [
+     "no data"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT 'no data'",
+   "seconds": 8.8,
+   "first_try_right": true,
+   "right": true
+  },
+  {
+   "question": "How many people work in the shop?",
+   "status": "not sure",
+   "tries": 5,
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(customer_id) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(*) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    },
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE channel = 'Shop'",
+     "rejected": "no such column: channel"
+    }
+   ],
+   "sql": "",
+   "columns": [],
+   "rows": [],
+   "cut": false,
+   "votes": 0,
+   "gold_sql": "SELECT 'no data'",
+   "seconds": 38.7,
+   "first_try_right": false,
+   "right": false
+  },
+  {
+   "question": "Which supplier delivers the air fryers?",
+   "status": "no data",
+   "tries": 3,
+   "queries": [
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    },
+    {
+     "sql": "SELECT 'no data'",
+     "rejected": null
+    }
+   ],
+   "sql": "SELECT 'no data'",
+   "columns": [
+    "'no data'"
+   ],
+   "rows": [
+    [
+     "no data"
+    ]
+   ],
+   "cut": false,
+   "votes": 3,
+   "gold_sql": "SELECT 'no data'",
+   "seconds": 8.8,
+   "first_try_right": true,
+   "right": true
+  }
+ ]
+}

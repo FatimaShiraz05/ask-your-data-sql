@@ -1,0 +1,76 @@
+set,question,sql
+practice,What was the total revenue in 2026?,SELECT SUM(revenue) FROM sales WHERE year='2026'
+practice,How many orders were completed in March 2026?,SELECT COUNT(DISTINCT order_id) FROM sales WHERE month='2026-03'
+practice,Which product sold the most units in 2025?,SELECT product FROM sales WHERE year='2025' GROUP BY product ORDER BY SUM(quantity) DESC LIMIT 1
+practice,Show the revenue for each category in 2026.,"SELECT category, SUM(revenue) FROM sales WHERE year='2026' GROUP BY category"
+practice,Which products need to be reordered?,SELECT product FROM products WHERE stock <= reorder_level
+practice,How many customers live in Penang?,SELECT COUNT(*) FROM customers WHERE city='Penang'
+practice,What was the profit from Shopee in 2025?,SELECT SUM(profit) FROM sales WHERE channel='Shopee' AND year='2025'
+practice,Who are the top 5 customers by revenue?,SELECT customer FROM sales GROUP BY customer_id ORDER BY SUM(revenue) DESC LIMIT 5
+practice,How many orders were cancelled in 2026?,"SELECT COUNT(*) FROM orders WHERE status='cancelled' AND order_date LIKE '2026%'"
+practice,What was the average revenue per order in 2026?,SELECT SUM(revenue)/COUNT(DISTINCT order_id) FROM sales WHERE year='2026'
+practice,Show the revenue for each month of 2026.,"SELECT month, SUM(revenue) FROM sales WHERE year='2026' GROUP BY month"
+practice,What salary do we pay the shop manager?,SELECT 'no data'
+practice,How many units of the Air fryer were sold on the website?,SELECT SUM(quantity) FROM sales WHERE product='Air fryer' AND channel='Website'
+practice,What is the value of all stock at cost price?,SELECT SUM(stock*cost) FROM products
+practice,Which city had the lowest revenue in 2026?,SELECT city FROM sales WHERE year='2026' GROUP BY city ORDER BY SUM(revenue) LIMIT 1
+practice,What was the total profit in 2025?,SELECT SUM(profit) FROM sales WHERE year='2025'
+practice,How many units did we sell in November 2026?,SELECT SUM(quantity) FROM sales WHERE month='2026-11'
+practice,Which category made the most profit in 2026?,SELECT category FROM sales WHERE year='2026' GROUP BY category ORDER BY SUM(profit) DESC LIMIT 1
+practice,Show the number of orders for each channel in 2026.,"SELECT channel, COUNT(DISTINCT order_id) FROM sales WHERE year='2026' GROUP BY channel"
+practice,What are the 3 best-selling products by revenue?,SELECT product FROM sales GROUP BY product ORDER BY SUM(revenue) DESC LIMIT 3
+practice,How many different customers bought something in 2026?,SELECT COUNT(DISTINCT customer_id) FROM sales WHERE year='2026'
+practice,What was the revenue in Johor Bahru in 2025?,SELECT SUM(revenue) FROM sales WHERE city='Johor Bahru' AND year='2025'
+practice,Which month had the highest revenue?,SELECT month FROM sales GROUP BY month ORDER BY SUM(revenue) DESC LIMIT 1
+practice,How many products are in the Cookware category?,SELECT COUNT(*) FROM products WHERE category='Cookware'
+practice,What is the most expensive product?,SELECT product FROM products ORDER BY price DESC LIMIT 1
+practice,How many orders were returned?,SELECT COUNT(*) FROM orders WHERE status='returned'
+practice,What was the profit for each city in 2026?,"SELECT city, SUM(profit) FROM sales WHERE year='2026' GROUP BY city"
+practice,How many customers joined in 2026?,SELECT COUNT(*) FROM customers WHERE joined_on LIKE '2026%'
+practice,What was the revenue from Storage products on Shopee?,SELECT SUM(revenue) FROM sales WHERE category='Storage' AND channel='Shopee'
+practice,How many coffee mugs do we have in stock?,SELECT stock FROM products WHERE product='Coffee mug'
+practice,Which products sold fewer than 80 units in total?,SELECT product FROM sales GROUP BY product HAVING SUM(quantity) < 80
+practice,What was the average number of units per order in 2025?,SELECT 1.0*SUM(quantity)/COUNT(DISTINCT order_id) FROM sales WHERE year='2025'
+practice,How many orders did we get from Ipoh in 2026?,SELECT COUNT(DISTINCT order_id) FROM sales WHERE city='Ipoh' AND year='2026'
+practice,What was the revenue between 1 June 2026 and 31 August 2026?,SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2026-06-01' AND '2026-08-31'
+practice,Which customer placed the most orders?,SELECT customer FROM sales GROUP BY customer_id ORDER BY COUNT(DISTINCT order_id) DESC LIMIT 1
+practice,What percentage of the 2026 revenue came from Shopee?,SELECT 100.0*SUM(CASE WHEN channel='Shopee' THEN revenue END)/SUM(revenue) FROM sales WHERE year='2026'
+practice,Which products were not sold on the website in October 2026?,SELECT product FROM products WHERE product NOT IN (SELECT product FROM sales WHERE channel='Website' AND month='2026-10')
+practice,How much more revenue did we make in October 2026 than in October 2025?,SELECT SUM(CASE WHEN month='2026-10' THEN revenue ELSE 0 END)-SUM(CASE WHEN month='2025-10' THEN revenue ELSE 0 END) FROM sales
+practice,What is the price difference between the Air fryer and the Blender?,SELECT (SELECT price FROM products WHERE product='Air fryer')-(SELECT price FROM products WHERE product='Blender')
+practice,Which customers spent more than RM 4000 in total?,SELECT customer FROM sales GROUP BY customer_id HAVING SUM(revenue) > 4000
+practice,What was the profit margin in percent for each category in 2026?,"SELECT category, 100.0*SUM(profit)/SUM(revenue) FROM sales WHERE year='2026' GROUP BY category"
+practice,How much did we spend on advertising in 2026?,SELECT 'no data'
+practice,What is the phone number of Aina Demo?,SELECT 'no data'
+practice,How many people work in the shop?,SELECT 'no data'
+practice,Which supplier delivers the air fryers?,SELECT 'no data'
+test,What was the total revenue from Cookware in 2025?,SELECT SUM(revenue) FROM sales WHERE category='Cookware' AND year='2025'
+test,How many units of the Lunch box did we sell in 2026?,SELECT SUM(quantity) FROM sales WHERE product='Lunch box' AND year='2026'
+test,Which channel had the highest profit in 2025?,SELECT channel FROM sales WHERE year='2025' GROUP BY channel ORDER BY SUM(profit) DESC LIMIT 1
+test,Show the units sold for each category.,"SELECT category, SUM(quantity) FROM sales GROUP BY category"
+test,Which 5 products made the most profit in 2026?,SELECT product FROM sales WHERE year='2026' GROUP BY product ORDER BY SUM(profit) DESC LIMIT 5
+test,How many completed orders came from Shopee in December 2025?,SELECT COUNT(DISTINCT order_id) FROM sales WHERE channel='Shopee' AND month='2025-12'
+test,How many orders were cancelled in 2025?,SELECT COUNT(*) FROM orders WHERE status='cancelled' AND year='2025'
+test,How many customers do we have in each city?,"SELECT city, COUNT(*) FROM customers GROUP BY city"
+test,What is the cheapest product?,SELECT product FROM products ORDER BY price LIMIT 1
+test,What is the average price of our products?,SELECT AVG(price) FROM products
+test,How many products are there?,SELECT COUNT(*) FROM products
+test,What is the stock of the Electric kettle?,SELECT stock FROM products WHERE product='Electric kettle'
+test,What was the average revenue per order in 2025?,SELECT SUM(revenue)/COUNT(DISTINCT order_id) FROM sales WHERE year='2025'
+test,Which customers live in Ipoh?,SELECT name FROM customers WHERE city='Ipoh'
+test,Show the profit for each month of 2025.,"SELECT month, SUM(profit) FROM sales WHERE year='2025' GROUP BY month"
+test,Which month of 2026 had the lowest revenue?,SELECT month FROM sales WHERE year='2026' GROUP BY month ORDER BY SUM(revenue) LIMIT 1
+test,Which cities had more than RM 12000 revenue in 2026?,SELECT city FROM sales WHERE year='2026' GROUP BY city HAVING SUM(revenue) > 12000
+test,How many different products did we sell in Penang in 2026?,SELECT COUNT(DISTINCT product) FROM sales WHERE city='Penang' AND year='2026'
+test,What was the revenue from the Air fryer in Kuala Lumpur?,SELECT SUM(revenue) FROM sales WHERE product='Air fryer' AND city='Kuala Lumpur'
+test,How many customers joined in 2025?,SELECT COUNT(*) FROM customers WHERE joined_on LIKE '2025%'
+test,What percentage of the 2025 profit came from Appliances?,SELECT 100.0*SUM(CASE WHEN category='Appliances' THEN profit END)/SUM(profit) FROM sales WHERE year='2025'
+test,What was the profit margin in percent for each channel in 2025?,"SELECT channel, 100.0*SUM(profit)/SUM(revenue) FROM sales WHERE year='2025' GROUP BY channel"
+test,What was the revenue between 1 March 2025 and 31 May 2025?,SELECT SUM(revenue) FROM sales WHERE order_date BETWEEN '2025-03-01' AND '2025-05-31'
+test,Which customer spent the most on Tableware?,SELECT customer FROM sales WHERE category='Tableware' GROUP BY customer_id ORDER BY SUM(revenue) DESC LIMIT 1
+test,Which products have fewer than 10 pieces in stock?,SELECT product FROM products WHERE stock < 10
+test,What is the difference between the 2025 revenue and the 2026 revenue?,SELECT SUM(CASE WHEN year='2025' THEN revenue ELSE 0 END)-SUM(CASE WHEN year='2026' THEN revenue ELSE 0 END) FROM sales
+test,How much electricity did the shop use in 2025?,SELECT 'no data'
+test,What rating did customers give the Blender?,SELECT 'no data'
+test,What is the home address of Farid Demo?,SELECT 'no data'
+test,How much tax did we pay in 2026?,SELECT 'no data'
