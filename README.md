@@ -1,5 +1,7 @@
 # Ask Your Data
 
+[![CI](https://github.com/FatimaShiraz05/ask-your-data-sql/actions/workflows/ci.yml/badge.svg)](https://github.com/FatimaShiraz05/ask-your-data-sql/actions/workflows/ci.yml)
+
 **🔴 Live demo: [fatima-ask-your-data.streamlit.app](https://fatima-ask-your-data.streamlit.app)** (opens the recorded test questions: the AI's SQL runs live, but the AI model itself needs a laptop)
 
 Ask a question about a shop in plain English and get the answer from its database. A small AI model on a normal laptop writes the SQL. Code checks the SQL before and after it runs, and the database does all the maths.
