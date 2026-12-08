@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Your Data: animated demo</title>
+<meta name="description" content="Animated replay of recorded test questions: a small AI model on a laptop writes SQL, code checks it before and after it runs, and the database does the maths. Fictional shop data.">
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --ink:#1d2733; --muted:#5d6b7a; --line:#e3e8ef;
+    --blue:#2463eb; --blue-soft:#e8efff; --green:#15803d; --green-soft:#e7f6ec;
+    --amber:#a16207; --amber-soft:#fdf3dc; --red:#b42318; --red-soft:#fdecea; --gray-soft:#eef1f5;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+  main{max-width:1120px;margin:0 auto;padding:28px 20px 48px}
+  header h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted)}
+  .note{display:inline-block;margin-top:10px;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:3px 12px;font-size:13px}
+  .qs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 10px}
+  .q{font:inherit;font-size:13.5px;text-align:left;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-weight:500}
+  .q:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+  .q.on{background:var(--blue);color:#fff;box-shadow:none}
+  .q:disabled{cursor:default}
+  .status{color:var(--muted);font-size:14px;margin-bottom:14px;min-height:21px}
+
+  .flow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;font-size:13px}
+  .flow span{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:4px 12px;border:2px solid transparent;transition:border-color .3s}
+  .flow span.active{border-color:var(--blue)}
+  .flow i{font-style:normal;color:var(--muted);align-self:center}
+
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .grid>*{min-width:0}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .card h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+  .card h2 small{font-weight:400;color:var(--muted);font-size:13px}
+
+  .log{display:flex;flex-direction:column;gap:8px;min-height:260px}
+  .try{border:1px solid var(--line);border-radius:10px;padding:8px 10px;animation:drop .35s ease-out}
+  .try .head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .try code{display:block;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-word;min-height:18px}
+  .try .verdict{margin-top:6px;font-size:12.5px;opacity:0;transition:opacity .3s}
+  .try .verdict.show{opacity:1}
+  .try.ok{border-color:#bfe3cb} .try.no{border-color:#f3c4bf}
+  .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+  .ok .pill,.pill.ok{background:var(--green-soft);color:var(--green)}
+  .no .pill,.pill.no{background:var(--red-soft);color:var(--red)}
+  .pill.amber{background:var(--amber-soft);color:var(--amber)}
+  .cursor{display:inline-block;width:7px;height:14px;background:var(--ink);vertical-align:-2px;animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+  .votes{display:flex;gap:6px;margin:4px 0 12px}
+  .vote{flex:1;height:12px;border-radius:6px;background:var(--gray-soft);transition:background .3s}
+  .vote.on{background:var(--green)}
+  .answer{border-radius:12px;padding:12px;min-height:96px;background:var(--gray-soft);transition:background .3s}
+  .answer.good{background:var(--green-soft)} .answer.unsure{background:var(--amber-soft)} .answer.wrong{background:var(--red-soft)}
+  .answer .big{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .answer .small{font-size:13px;color:var(--muted)}
+  .answer table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  .answer td{padding:3px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+  .answer td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .grade{margin-top:10px;font-size:13px;opacity:0;transition:opacity .4s}
+  .grade.show{opacity:1}
+  .guards{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat span{color:var(--muted);font-size:13px}
+  footer{margin-top:22px;color:var(--muted);font-size:13px}
+  footer a{color:var(--blue)}
+
+  @media (max-width:860px){ .grid{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ main{padding:18px 12px 36px} header h1{font-size:21px} }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ask a shop's database in plain English</h1>
+    <p>A small AI model on a laptop writes the SQL. Code checks every query before and after it runs, and the database does all the maths. If the AI does not agree with itself, the answer is "Not sure". Pick a question to watch a recorded test run.</p>
+    <span class="note">Replay of recorded test runs (results_test.json) · every query below is what the AI really wrote · fictional shop data</span>
+  </header>
+
+  <div class="qs" id="qs"></div>
+  <div class="status" id="status">Pick a question.</div>
+
+  <div class="flow" aria-label="Steps">
+    <span id="f1">AI writes SQL</span><i>→</i><span id="f2">Is it allowed?</span><i>→</i><span id="f3">Run read-only</span><i>→</i>
+    <span id="f4">Does it fit the question?</span><i>→</i><span id="f5">Vote: 3 must agree</span>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Queries the AI wrote <small>qwen2.5-coder:1.5b in Ollama</small></h2>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="card">
+      <h2>Answer <small id="secs"></small></h2>
+      <div class="small" style="color:var(--muted);font-size:13px">Accepted queries that gave the same result</div>
+      <div class="votes"><div class="vote" id="v1"></div><div class="vote" id="v2"></div><div class="vote" id="v3"></div></div>
+      <div class="answer" id="answer"><div class="small">Waiting for a question…</div></div>
+      <div class="grade" id="grade"></div>
+      <ul class="guards">
+        <li>The database is opened read-only. Only SELECT is allowed; DELETE, DROP, ATTACH and PRAGMA are blocked and tested.</li>
+        <li>A rejected query goes back to the AI once, with the reason.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="card stat"><b>25 of 27</b><span>answers right, on 30 new test questions I kept aside</span></div>
+    <div class="card stat"><b>3 of 30</b><span>"Not sure" instead of a guess</span></div>
+    <div class="card stat"><b>4 of 4</b><span>questions the data cannot answer were recognised</span></div>
+    <div class="card stat"><b>24 s</b><span>average per question on a laptop without a graphics card</span></div>
+  </section>
+
+  <footer>
+    Code, all 30 test questions and both mistakes:
+    <a href="https://github.com/FatimaShiraz05/ask-your-data-sql">github.com/FatimaShiraz05/ask-your-data-sql</a>.
+    A wrong answer is still possible, so the app always shows the SQL.
+  </footer>
+</main>
+
+<script>
+// Copied from results_test.json (the recorded test run). Nothing here is made up for the page.
+const DATA = [{"q": "What was the total revenue from Cookware in 2025?", "status": "answer", "right": true, "votes": 3, "sec": 17.0, "queries": [["SELECT SUM(revenue) FROM sales WHERE category = 'Cookware' AND year = '2025'", null], ["SELECT SUM(revenue) FROM sales WHERE category = 'Cookware' AND year = '2025'", null], ["SELECT SUM(revenue) FROM sales WHERE category = 'Cookware' AND year = '2025'", null]], "columns": ["SUM(revenue)"], "rows": [[14923.2]]}, {"q": "What was the average revenue per order in 2025?", "status": "answer", "right": true, "votes": 3, "sec": 38.4, "queries": [["SELECT AVG(revenue) FROM sales WHERE year = '2025'", "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."], ["SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2025'", null], ["SELECT SUM(revenue) * 100.0 / COUNT(DISTINCT order_id) AS avg_revenue_per_order FROM sales WHERE year = '2025'", null], ["SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) AS avg_revenue FROM sales WHERE year = '2025'", null], ["SELECT AVG(revenue) FROM sales WHERE year = '2025'", "AVG in sales is per row. Use SUM(...) * 1.0 / COUNT(DISTINCT ...) instead."], ["SELECT SUM(revenue) * 1.0 / COUNT(DISTINCT order_id) FROM sales WHERE year = '2025'", null]], "columns": ["SUM(revenue) * 1.0 / COUNT(DISTINCT order_id)"], "rows": [[133.21463414634144]]}, {"q": "Which cities had more than RM 12000 revenue in 2026?", "status": "answer", "right": true, "votes": 3, "sec": 50.8, "queries": [["SELECT city, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY city HAVING revenue > 12000", "The result is empty or zero. Check the table, the filters and the spelling of names."], ["SELECT city, SUM(revenue) AS revenue FROM sales WHERE year = '2026' AND revenue > 12000 GROUP BY city ORDER BY revenue DESC", "WHERE compares single rows. To compare totals, use GROUP BY and HAVING SUM(...)."], ["SELECT city, SUM(revenue) AS total_revenue FROM sales WHERE year = '2026' GROUP BY city HAVING total_revenue > 12000", null], ["SELECT city FROM sales WHERE year = '2026' GROUP BY city HAVING SUM(revenue) > 12000", null], ["SELECT city, SUM(revenue) AS revenue FROM sales WHERE year = '2026' GROUP BY city HAVING revenue > 12000", "The result is empty or zero. Check the table, the filters and the spelling of names."], ["SELECT city, SUM(revenue) AS revenue FROM sales WHERE year = '2026' AND revenue > 12000 GROUP BY city ORDER BY revenue DESC LIMIT 2", "WHERE compares single rows. To compare totals, use GROUP BY and HAVING SUM(...)."], ["SELECT city FROM sales WHERE year = '2026' GROUP BY city HAVING SUM(revenue) > 12000", null]], "columns": ["city", "total_revenue"], "rows": [["Kuala Lumpur", 14231.7], ["Petaling Jaya", 20459.1]]}, {"q": "How many completed orders came from Shopee in December 2025?", "status": "not sure", "right": false, "votes": 2, "sec": 55.2, "queries": [["SELECT COUNT(DISTINCT order_id) FROM sales WHERE channel = 'Shopee' AND month = '2025-12' AND status = 'completed'", null], ["SELECT COUNT(DISTINCT order_id) FROM sales WHERE channel = 'Shopee' AND MONTH(order_date) = 12 AND YEAR(order_date) = 2025 AND status = 'completed'", "no such function: MONTH"], ["SELECT COUNT(DISTINCT order_id) FROM sales WHERE channel = 'Shopee' AND MONTH(order_date) = '12' AND YEAR(order_date) = '2025' AND status = 'completed'", "no such function: MONTH"], ["SELECT COUNT(*) FROM sales WHERE channel = 'Shopee' AND MONTH(order_date) = 12 AND YEAR(order_date) = 2025 AND status = 'completed'", "no such function: MONTH"], ["SELECT COUNT(*) FROM sales WHERE channel = 'Shopee' AND MONTH(order_date) = '12' AND YEAR(order_date) = '2025' AND status = 'completed'", "no such function: MONTH"], ["SELECT COUNT(DISTINCT order_id) FROM sales WHERE channel = 'Shopee' AND month = '2025-12' AND status = 'completed'", null], ["SELECT COUNT(*) FROM sales WHERE channel = 'Shopee' AND month = '2025-12' AND status = 'completed'", null]], "columns": ["COUNT(DISTINCT order_id)"], "rows": [[29]]}, {"q": "How much electricity did the shop use in 2025?", "status": "no data", "right": true, "votes": 3, "sec": 9.0, "queries": [["SELECT 'no data'", null], ["SELECT 'no data'", null], ["SELECT 'no data'", null]], "columns": ["'no data'"], "rows": [["no data"]]}, {"q": "What percentage of the 2025 profit came from Appliances?", "status": "answer", "right": false, "votes": 3, "sec": 40.3, "queries": [["SELECT SUM(profit) * 100.0 / SUM(revenue) FROM sales WHERE year = '2025' AND category = 'Appliances'", null], ["SELECT (SUM(revenue) - SUM(profit)) * 100.0 / SUM(revenue) FROM sales WHERE category = 'Appliances' AND year = '2025'", null], ["SELECT (SUM(profit) * 100.0 / SUM(revenue)) AS 'Appliances' FROM sales WHERE year = '2025'", null], ["SELECT CAST(SUM(profit) AS REAL) * 100.0 / SUM(revenue) FROM sales WHERE year = '2025' AND category = 'Appliances'", null], ["SELECT SUM(profit) * 100.0 / SUM(revenue) FROM sales WHERE year = '2025' AND category = 'Appliances'", null]], "columns": ["SUM(profit) * 100.0 / SUM(revenue)"], "rows": [[33.99172666861089]]}];
+// How each answer is shown, and how it was graded against my own SQL.
+const VIEW = [
+  {label:"Cookware revenue 2025", kind:"good", grade:"Right: matches my own SQL."},
+  {label:"Average revenue per order", kind:"good", grade:"Right. The first query used AVG per row; the check sent it back with the reason, and the AI fixed it."},
+  {label:"Cities above RM 12,000", kind:"good", grade:"Right. Two queries were sent back: an empty result, and WHERE used where HAVING SUM(...) was needed."},
+  {label:"Shopee orders Dec 2025", kind:"unsure", grade:"\"Not sure\" instead of a number. Four queries used MONTH(), which SQLite does not have, and only 2 accepted queries agreed."},
+  {label:"Electricity used (not in the data)", kind:"good", grade:"Right: the shop's data has no electricity figures, and the AI said so every time."},
+  {label:"Profit share of Appliances", kind:"wrong", grade:"Wrong, and it looks right. The AI worked out the profit margin of Appliances, not their share of the total 2025 profit. This is one of the 2 mistakes in the test."},
+];
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms));
+let token = 0;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const rm = n => "RM " + n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+function flow(n){ [1,2,3,4,5].forEach(i => $("f"+i).classList.toggle("active", i === n)); }
+
+function answerHtml(d, i){
+  if (d.status === "not sure") return `<div class="big">Not sure</div><div class="small">The AI did not agree with itself, so no number is shown.</div>`;
+  if (d.status === "no data") return `<div class="big">The data does not have this</div><div class="small">The shop's database has customers, products, orders and order lines only.</div>`;
+  const rows = d.rows;
+  if (rows.length === 1 && rows[0].length === 1){
+    const v = rows[0][0];
+    const txt = i === 5 ? v.toFixed(2) + "%" : rm(v);
+    return `<div class="big">${txt}</div><div class="small">${esc(d.q)}</div>`;
+  }
+  return `<table>${rows.map(r => `<tr><td>${esc(r[0])}</td><td class="num">${typeof r[1] === "number" ? rm(r[1]) : ""}</td></tr>`).join("")}</table>`;
+}
+
+async function play(i){
+  const my = ++token, alive = () => my === token;
+  const d = DATA[i], v = VIEW[i];
+  [...$("qs").children].forEach((b,k) => b.classList.toggle("on", k === i));
+  $("log").innerHTML = ""; $("answer").className = "answer"; $("answer").innerHTML = '<div class="small">Working…</div>';
+  $("grade").className = "grade"; $("grade").innerHTML = ""; $("secs").textContent = "";
+  [1,2,3].forEach(k => $("v"+k).classList.remove("on"));
+  $("status").textContent = "“" + d.q + "”";
+  let accepted = 0, n = 0, prevRejected = false;
+  for (const [sql, rej] of d.queries){
+    if (!alive()) return;
+    n++;
+    const box = document.createElement("div"); box.className = "try";
+    box.innerHTML = `<div class="head"><span>Query ${n}${prevRejected ? " · correction" : ""}</span><span class="st"></span></div><code></code><div class="verdict"></div>`;
+    $("log").appendChild(box);
+    const code = box.querySelector("code");
+    flow(1);
+    const step = Math.max(2, Math.ceil(sql.length / 16));
+    for (let k = 0; k <= sql.length; k += step){
+      if (!alive()) return;
+      code.innerHTML = esc(sql.slice(0, k)) + '<span class="cursor"></span>'; await wait(25);
+    }
+    code.textContent = sql;
+    flow(2); await wait(150); if (!alive()) return;
+    flow(3); await wait(150); if (!alive()) return;
+    flow(4); await wait(180); if (!alive()) return;
+    const ver = box.querySelector(".verdict");
+    if (rej){
+      box.classList.add("no"); box.querySelector(".st").innerHTML = '<span class="pill">rejected</span>';
+      ver.textContent = "Sent back: " + rej;
+    } else {
+      accepted++; box.classList.add("ok"); box.querySelector(".st").innerHTML = '<span class="pill">accepted</span>';
+      ver.textContent = d.status === "no data" ? "The AI says the data does not have this." : "Runs, and fits the question.";
+    }
+    prevRejected = !!rej;
+    requestAnimationFrame(() => ver.classList.add("show"));
+    box.scrollIntoView({block:"nearest", behavior:"smooth"});
+    await wait(300);
+  }
+  if (!alive()) return;
+  flow(5);
+  for (let k = 1; k <= Math.min(3, d.votes); k++){ await wait(260); if (!alive()) return; $("v"+k).classList.add("on"); }
+  await wait(300); if (!alive()) return;
+  $("answer").className = "answer " + (v.kind === "unsure" ? "unsure" : v.kind === "wrong" ? "" : "good");
+  $("answer").innerHTML = answerHtml(d, i);
+  $("secs").textContent = d.sec + " s on a laptop";
+  await wait(500); if (!alive()) return;
+  const tag = v.kind === "wrong" ? '<span class="pill no">graded: wrong</span>' : v.kind === "unsure" ? '<span class="pill amber">graded: not sure</span>' : '<span class="pill ok">graded: right</span>';
+  $("grade").innerHTML = tag + " " + esc(v.grade); $("grade").classList.add("show");
+  if (v.kind === "wrong") $("answer").classList.add("wrong");
+  flow(0);
+  $("status").textContent = `“${d.q}” · ${d.queries.length} queries, ${accepted} accepted, ${d.votes} agreed.`;
+}
+
+$("qs").innerHTML = VIEW.map((v,i) => `<button class="q" data-i="${i}">${esc(v.label)}</button>`).join("");
+[...$("qs").children].forEach(b => b.onclick = () => play(+b.dataset.i));
+</script>
+</body>
+</html>
